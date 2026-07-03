@@ -34,7 +34,7 @@ The goal isn't just to build wrappers, but to understand the core engine of agen
 | 23 | Security & Guardrails (Preventing Prompt Injection) | topic_23_guardrails.py | Done |
 | 24 | Event-Driven Agents (Webhook Triggers) | topic_24_webhooks.py | Done |
 | 25 | Multi-Tenant Architecture (Scaling Threads) | topic_25_multi_tenant.py | Done |
-
+| 26 | Dynamic Tool Loading (Consuming OpenAPI Specs) | topic_26_openapi_tools.py | Done |
 ---
 
 
@@ -170,6 +170,14 @@ A single-agent workflow may work well during local development, but production s
 To address this, I configured LangGraph's checkpointer to isolate state using a unique thread_id for each session. Every incoming API request or webhook is assigned its own session identifier, allowing the workflow to load only the checkpoint associated with that thread. After execution, the updated state is persisted back to the same isolated session.
 
 This session-based architecture prevents unintended state sharing between users and provides a reliable foundation for handling concurrent agent workflows in production.
+
+### Topic 26: Dynamic Tool Loading (Consuming OpenAPI Specs)
+
+Hardcoding Python functions for every API endpoint (`@tool`) becomes difficult to maintain as the number of endpoints grows. It also creates tight coupling between the agent and the backend, meaning API changes often require updates to the agent code.
+
+To reduce this coupling, I implemented a Dynamic Tool Loader using the backend's OpenAPI (Swagger) specification. Instead of manually defining every tool, the workflow loads the OpenAPI specification, parses the available endpoints, HTTP methods, descriptions, and parameter schemas, and dynamically creates LangChain-compatible tools.
+
+This approach significantly reduces boilerplate code and makes it much easier to keep the agent aligned with API changes while supporting large backend services with many endpoints.
 
 ---
 
