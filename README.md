@@ -35,6 +35,7 @@ The goal isn't just to build wrappers, but to understand the core engine of agen
 | 24 | Event-Driven Agents (Webhook Triggers) | topic_24_webhooks.py | Done |
 | 25 | Multi-Tenant Architecture (Scaling Threads) | topic_25_multi_tenant.py | Done |
 | 26 | Dynamic Tool Loading (Consuming OpenAPI Specs) | topic_26_openapi_tools.py | Done |
+| 27 | Automated Evaluation (LLM-as-a-Judge) | topic_27_llm_evaluator.py | Done |
 ---
 
 
@@ -178,6 +179,14 @@ Hardcoding Python functions for every API endpoint (`@tool`) becomes difficult t
 To reduce this coupling, I implemented a Dynamic Tool Loader using the backend's OpenAPI (Swagger) specification. Instead of manually defining every tool, the workflow loads the OpenAPI specification, parses the available endpoints, HTTP methods, descriptions, and parameter schemas, and dynamically creates LangChain-compatible tools.
 
 This approach significantly reduces boilerplate code and makes it much easier to keep the agent aligned with API changes while supporting large backend services with many endpoints.
+
+### Topic 27: Automated Evaluation (LLM-as-a-Judge)
+
+Traditional unit tests work well for deterministic application logic, but they are often not enough to evaluate LLM-generated responses. Even small changes to prompts or workflow logic can unintentionally affect response quality without causing any runtime errors.
+
+To help detect these regressions, I built an automated evaluation pipeline that can be integrated into a CI/CD workflow. The pipeline runs the updated agent against a reference dataset of representative queries and uses an independent Judge LLM with structured Pydantic outputs to evaluate each response against a predefined rubric (e.g., Accuracy, Relevance, and Grounding).
+
+If the overall evaluation score falls below a configurable threshold, the pipeline reports the change as a failed evaluation, helping identify quality regressions before deployment.
 
 ---
 
