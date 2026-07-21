@@ -29,13 +29,13 @@ The goal isn't just to build wrappers, but to understand the core engine of agen
 | 19 | Safe Text-to-SQL Agents (Read-Only & Schema Parsing) | topic_19_text_to_sql.py | Done |
 | 20 | Deterministic Fallbacks (Fast-Pathing) | topic_20_fast_pathing.py | Done |
 | 21 | Observability & Telemetry (Tracing Trajectories) | topic_21_telemetry.py | Done |
-| 21 | Observability & Telemetry (Tracing Trajectories) | topic_21_telemetry.py | Done |
 | 22 | Cost Optimization (Semantic Caching) | topic_22_semantic_caching.py | Done |
 | 23 | Security & Guardrails (Preventing Prompt Injection) | topic_23_guardrails.py | Done |
 | 24 | Event-Driven Agents (Webhook Triggers) | topic_24_webhooks.py | Done |
 | 25 | Multi-Tenant Architecture (Scaling Threads) | topic_25_multi_tenant.py | Done |
 | 26 | Dynamic Tool Loading (Consuming OpenAPI Specs) | topic_26_openapi_tools.py | Done |
 | 27 | Automated Evaluation (LLM-as-a-Judge) | topic_27_llm_evaluator.py | Done |
+| 28 | Multi-Agent Orchestration (Supervisor Pattern) | topic_28_supervisor.py | Done |
 ---
 
 
@@ -187,6 +187,14 @@ Traditional unit tests work well for deterministic application logic, but they a
 To help detect these regressions, I built an automated evaluation pipeline that can be integrated into a CI/CD workflow. The pipeline runs the updated agent against a reference dataset of representative queries and uses an independent Judge LLM with structured Pydantic outputs to evaluate each response against a predefined rubric (e.g., Accuracy, Relevance, and Grounding).
 
 If the overall evaluation score falls below a configurable threshold, the pipeline reports the change as a failed evaluation, helping identify quality regressions before deployment.
+
+### Topic 28: Multi-Agent Orchestration (Supervisor Pattern)
+
+As an agent is given more responsibilities and tools, workflow orchestration becomes harder to manage. A single agent may need to switch between tasks such as research and code generation, making tool selection and execution flow less predictable.
+
+To address this, I implemented a Supervisor-based multi-agent architecture using LangGraph. A central Supervisor node acts as the workflow entry point, analyzes the request, and delegates work to specialized agents such as a Researcher or Coder. Each specialist operates with its own prompt and only the capabilities required for its role.
+
+After each task completes, control returns to the Supervisor, which decides whether another specialist should be invoked or whether the workflow is complete. This separation of responsibilities makes the workflow easier to understand, maintain, and extend.
 
 ---
 
