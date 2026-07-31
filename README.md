@@ -36,6 +36,7 @@ The goal isn't just to build wrappers, but to understand the core engine of agen
 | 26 | Dynamic Tool Loading (Consuming OpenAPI Specs) | topic_26_openapi_tools.py | Done |
 | 27 | Automated Evaluation (LLM-as-a-Judge) | topic_27_llm_evaluator.py | Done |
 | 28 | Multi-Agent Orchestration (Supervisor Pattern) | topic_28_supervisor.py | Done |
+| 29 | Human-in-the-Loop (Breakpoints & Approval) | topic_29_hitl.py | Done |
 ---
 
 
@@ -195,6 +196,11 @@ As an agent is given more responsibilities and tools, workflow orchestration bec
 To address this, I implemented a Supervisor-based multi-agent architecture using LangGraph. A central Supervisor node acts as the workflow entry point, analyzes the request, and delegates work to specialized agents such as a Researcher or Coder. Each specialist operates with its own prompt and only the capabilities required for its role.
 
 After each task completes, control returns to the Supervisor, which decides whether another specialist should be invoked or whether the workflow is complete. This separation of responsibilities makes the workflow easier to understand, maintain, and extend.
+
+### Topic 29: Human-in-the-Loop (Breakpoints & Approval)
+Allowing an AI agent to execute external side effects (like dropping a database, sending a mass email, or transferring funds) with complete autonomy is a massive security risk. 
+
+To bridge the gap between automation and safety, I implemented a Human-in-the-Loop (HITL) pattern using LangGraph's native breakpoints. By defining `interrupt_before=["critical_node"]` in the graph compilation, the execution halts before making any irreversible changes. The graph's current state is serialized into a checkpointer (e.g., PostgreSQL or SQLite), allowing the system to sleep. A human administrator can then review the proposed action, modify the state if necessary, and manually resume the graph execution. This provides a safe, production-ready approval workflow.
 
 ---
 
